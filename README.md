@@ -8,9 +8,6 @@
 
 It scans project dependencies from both **GitHub Repositories** and **Local Directories**, matching them in *real-time* against the **OSV.dev** (Google's Open Source Vulnerabilities) database.
 
-![SCVM Demo Screenshot](https://via.placeholder.com/800x400?text=Screenshot+SCVM+CLI+Running)
-*(Replace this link with your actual screenshot)*
-
 ## 🚀 Key Features
 
 * **Universal Scanning:** Supports scanning directly via GitHub URLs (`-url`) or local directories (`-path`).

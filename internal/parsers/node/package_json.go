@@ -9,8 +9,6 @@ import (
 
 type PackageJsonParser struct{}
 
-// Struktur package.json beda dgn package-lock.json
-// Di sini dependencies isinya map[string]string (bukan struct)
 type packageJson struct {
 	Dependencies    map[string]string `json:"dependencies"`
 	DevDependencies map[string]string `json:"devDependencies"`
@@ -32,10 +30,8 @@ func (p *PackageJsonParser) Parse(filePath string, content []byte) ([]core.Depen
 
 	var deps []core.Dependency
 	
-	// Fungsi helper untuk memproses map dependency
 	processDeps := func(source map[string]string) {
 		for name, version := range source {
-			// Bersihkan simbol versioning (e.g. ^1.0.0 -> 1.0.0) agar OSV bisa baca
 			cleanVersion := strings.TrimLeft(version, "^~>=<v")
 			
 			deps = append(deps, core.Dependency{
@@ -48,7 +44,7 @@ func (p *PackageJsonParser) Parse(filePath string, content []byte) ([]core.Depen
 	}
 
 	processDeps(pkg.Dependencies)
-	processDeps(pkg.DevDependencies) // Optional: Mau scan dev dependencies juga atau tidak
+	processDeps(pkg.DevDependencies)
 
 	return deps, nil
 }

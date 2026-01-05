@@ -2,7 +2,6 @@ package core
 
 import "strings"
 
-// GetSeverityScore mengubah string severity menjadi angka untuk perbandingan
 func GetSeverityScore(severity string) int {
 	s := strings.ToUpper(severity)
 	

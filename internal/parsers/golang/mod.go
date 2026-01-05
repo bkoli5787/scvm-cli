@@ -37,19 +37,13 @@ func (p *ModParser) Parse(filePath string, content []byte) ([]core.Dependency, e
 			continue
 		}
 
-		// Parse baris
 		if inRequireBlock || strings.HasPrefix(line, "require ") {
-			// Hapus keyword "require " jika ada (single line require)
 			cleanLine := strings.TrimPrefix(line, "require ")
-			parts := strings.Fields(cleanLine) // Split by whitespace
+			parts := strings.Fields(cleanLine)
 
 			if len(parts) >= 2 {
 				name := parts[0]
-				version := parts[1] // v1.2.3
-
-				// Skip indirect dependencies (biasanya ada comment // indirect)
-				// if strings.Contains(line, "// indirect") { continue } // Uncomment jika mau skip indirect
-
+				version := parts[1] 
 				deps = append(deps, core.Dependency{
 					Name:      name,
 					Version:   version,

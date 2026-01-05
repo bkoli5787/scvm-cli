@@ -23,11 +23,10 @@ func LoadParsers() []PackageParser {
 	}
 }
 
-// GetParser mencari parser yang cocok untuk filename tertentu
+// GetParser loads the appropriate parser based on the filename.
 func GetParser(filename string) PackageParser {
 	parsers := LoadParsers()
 	for _, p := range parsers {
-		// Kita cek lower case agar case-insensitive (misal: CARGO.LOCK)
 		if p.IsSupported(strings.ToLower(filename)) {
 			return p
 		}

@@ -34,7 +34,6 @@ type OsvVuln struct {
 	References       []Reference            `json:"references"`
 	DatabaseSpecific map[string]interface{} `json:"database_specific"`
 	
-	// Field baru untuk menangkap info versi
 	Affected []Affected `json:"affected"`
 }
 

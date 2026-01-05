@@ -14,8 +14,6 @@ type packageLock struct {
 
 type npmDependency struct {
 	Version string `json:"version"`
-	// NPM bisa punya nested dependencies, tapi untuk MVP kita ambil level 1 dulu
-	// atau gunakan rekursif jika ingin deep scan (opsional nanti)
 }
 
 func (p *NpmParser) IsSupported(filename string) bool {

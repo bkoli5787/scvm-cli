@@ -32,7 +32,7 @@ func NewClient() *Client {
 	}
 }
 
-// Helper untuk mengekstrak Fixed Version dari raw data OSV
+// Helper for extracting fixed version from OsvVuln
 func extractFixedVersion(raw OsvVuln) string {
 	for _, aff := range raw.Affected {
 		for _, rng := range aff.Ranges {
@@ -54,7 +54,7 @@ func (c *Client) fetchVulnDetail(vulnID string) (core.Vulnerability, error) {
 	}
 	c.vulnIdCacheMutex.RUnlock()
 
-	// logger.Debug("Fetching details for VulnID: %s", vulnID) // Optional log
+	// logger.Debug("Fetching details for VulnID: %s", vulnID)
 
 	url := fmt.Sprintf(OsvDetailBase, vulnID)
 	resp, err := c.httpClient.Get(url)

@@ -27,7 +27,7 @@ type Vulnerability struct {
 	Details      string   `json:"details"`
 	Severity     string   `json:"severity"`
 	References   []string `json:"references"`
-	FixedVersion string   `json:"fixed_version"` // <--- Field Baru
+	FixedVersion string   `json:"fixed_version"`
 }
 
 type ResultItem struct {

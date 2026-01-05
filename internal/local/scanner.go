@@ -5,11 +5,13 @@ import (
 	"path/filepath"
 )
 
-// ScanDirectory mencari file target di dalam folder lokal secara rekursif
+// ScanDirectory looks for target files in the given rootPath directory
+// and its subdirectories, skipping certain unwanted folders.
+// It returns a map where keys are the paths of found target files
+// and values are set to "LOCAL".
 func ScanDirectory(rootPath string, targetFiles []string) (map[string]string, error) {
 	results := make(map[string]string)
 
-	// Konversi targetFiles ke map biar pencariannya cepat
 	targets := make(map[string]bool)
 	for _, t := range targetFiles {
 		targets[t] = true
@@ -20,16 +22,13 @@ func ScanDirectory(rootPath string, targetFiles []string) (map[string]string, er
 			return err
 		}
 
-		// 1. Optimasi: Skip folder sampah (node_modules, vendor, .git)
 		if d.IsDir() {
 			if d.Name() == "node_modules" || d.Name() == "vendor" || d.Name() == ".git" || d.Name() == ".idea" {
 				return filepath.SkipDir
 			}
 		}
 
-		// 2. Cek apakah file ini adalah target (misal: package.json)
 		if !d.IsDir() && targets[d.Name()] {
-			// Simpan path. Value-nya "LOCAL" sebagai penanda ini file lokal
 			results[path] = "LOCAL"
 		}
 

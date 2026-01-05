@@ -20,7 +20,7 @@ func NewClient(token string) *Client {
 	}
 }
 
-// DownloadRawContent mengunduh isi file dari URL
+// DownloadRawContent downloading from URL and return raw content bytes
 func (c *Client) DownloadRawContent(url string) ([]byte, error) {
 	logger.Debug("Downloading content blob: %s", url)
 
@@ -32,7 +32,7 @@ func (c *Client) DownloadRawContent(url string) ([]byte, error) {
 	if c.Token != "" {
 		req.Header.Set("Authorization", "token "+c.Token)
 	}
-	// Header khusus untuk raw content blob GitHub
+	// Special header to get raw content from GitHub API
 	req.Header.Set("Accept", "application/vnd.github.v3.raw")
 
 	resp, err := c.httpClient.Do(req)
@@ -42,11 +42,10 @@ func (c *Client) DownloadRawContent(url string) ([]byte, error) {
 	}
 	defer resp.Body.Close()
 
-	// LOGIKA RATE LIMIT (PENTING!)
-	// Jika GitHub marah (403/429), kasih pesan yang jelas ke user
+	// Rate limit handling
 	if resp.StatusCode == 403 || resp.StatusCode == 429 {
 		logger.Debug("Rate limit hit! Status: %d", resp.StatusCode)
-		return nil, fmt.Errorf("GitHub API Rate Limit Exceeded (Status %d). Gunakan flag -token", resp.StatusCode)
+		return nil, fmt.Errorf("GitHub API Rate Limit Exceeded (Status %d). Use flag -token", resp.StatusCode)
 	}
 
 	if resp.StatusCode != 200 {

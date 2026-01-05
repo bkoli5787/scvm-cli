@@ -4,21 +4,20 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"scvm-cli/internal/logger" // Import Logger
+	"scvm-cli/internal/logger"
 	"strings"
 )
 
-// Struct untuk parsing JSON tree dari GitHub API
 type TreeResponse struct {
 	Tree []TreeItem `json:"tree"`
 }
 
 type TreeItem struct {
 	Path string `json:"path"`
-	Url  string `json:"url"` // URL untuk download blob
+	Url  string `json:"url"`
 }
 
-// CrawlRepo menelusuri repository GitHub untuk mencari file target
+// CrawlRepo looks for target files in a GitHub repository and returns their paths and URLs
 func (c *Client) CrawlRepo(owner, repo, branch string, targetFiles []string) (map[string]string, error) {
 	logger.Debug("Crawling GitHub Repo: %s/%s [%s]", owner, repo, branch)
 
@@ -50,7 +49,6 @@ func (c *Client) CrawlRepo(owner, repo, branch string, targetFiles []string) (ma
 
 	files := make(map[string]string)
 	
-	// Konversi slice ke map biar pencarian cepat O(1)
 	targetSet := make(map[string]bool)
 	for _, t := range targetFiles {
 		targetSet[t] = true

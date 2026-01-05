@@ -22,19 +22,16 @@ func (p *GemfileParser) Parse(filePath string, content []byte) ([]core.Dependenc
 	var deps []core.Dependency
 	scanner := bufio.NewScanner(bytes.NewReader(content))
 
-	// State machine sederhana
 	inSpecs := false
 
 	for scanner.Scan() {
-		line := scanner.Text() // Jangan trim dulu untuk cek indentasi
+		line := scanner.Text()
 
-		// 1. Deteksi blok "specs:" (tempat list library berada)
 		if strings.TrimSpace(line) == "specs:" {
 			inSpecs = true
 			continue
 		}
 
-		// Jika ketemu section lain (tidak ada indentasi), berhenti baca specs
 		if inSpecs && line != "" && !strings.HasPrefix(line, " ") {
 			inSpecs = false
 		}
@@ -45,13 +42,6 @@ func (p *GemfileParser) Parse(filePath string, content []byte) ([]core.Dependenc
 				continue
 			}
 
-			// Format Gemfile.lock biasanya:
-			//     railties (7.0.4.3)
-			//       actionpack (= 7.0.4.3)  <-- Ini sub-dependency, kita skip
-			
-			// Kita hanya ambil level utama (biasanya indentasi 4 spasi)
-			// Tapi untuk simplifikasi, kita ambil baris yang punya format "nama (versi)"
-			
 			if strings.Contains(trimmed, "(") && strings.Contains(trimmed, ")") {
 				parts := strings.Split(trimmed, " (")
 				if len(parts) < 2 {
@@ -61,7 +51,6 @@ func (p *GemfileParser) Parse(filePath string, content []byte) ([]core.Dependenc
 				name := parts[0]
 				rawVersion := strings.TrimSuffix(parts[1], ")")
 				
-				// Kadang versi ada koma, misal (1.2.3, 1.2.4). Ambil yg pertama aja.
 				if strings.Contains(rawVersion, ",") {
 					rawVersion = strings.Split(rawVersion, ",")[0]
 				}

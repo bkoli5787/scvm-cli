@@ -8,10 +8,9 @@ import (
 
 type ComposerParser struct{}
 
-// Struct untuk memetakan JSON composer.lock
 type composerLock struct {
 	Packages    []composerPackage `json:"packages"`
-	PackagesDev []composerPackage `json:"packages-dev"` // Kita scan juga dev-deps
+	PackagesDev []composerPackage `json:"packages-dev"`
 }
 
 type composerPackage struct {
@@ -35,7 +34,6 @@ func (p *ComposerParser) Parse(filePath string, content []byte) ([]core.Dependen
 
 	var deps []core.Dependency
 	
-	// Gabungkan packages main dan dev
 	allPackages := append(lockFile.Packages, lockFile.PackagesDev...)
 
 	for _, pkg := range allPackages {

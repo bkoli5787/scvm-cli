@@ -8,7 +8,6 @@ import (
 
 type MavenParser struct{}
 
-// Struktur XML pom.xml sederhana
 type project struct {
 	Dependencies []dependency `xml:"dependencies>dependency"`
 }
@@ -36,10 +35,8 @@ func (p *MavenParser) Parse(filePath string, content []byte) ([]core.Dependency,
 	var deps []core.Dependency
 	for _, d := range proj.Dependencies {
 		// Maven dependency name format: groupId:artifactId
-		// OSV biasanya mengenali format ini
 		fullName := d.GroupId + ":" + d.ArtifactId
 		
-		// Skip jika version kosong (biasanya inherited dari parent pom, handling ini kompleks)
 		if d.Version == "" {
 			continue 
 		}

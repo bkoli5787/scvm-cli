@@ -1,0 +1,13 @@
+# Binary
+*.exe
+*.dll
+scvm
+scvm-linux
+scvm-mac
+
+# IDE
+.vscode/
+.idea/
+
+# Config local
+.scvmignore

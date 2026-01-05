@@ -4,51 +4,56 @@
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux%20%7C%20macos-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**SCVM-CLI** adalah tool keamanan *Universal Dependency Scanner* berbasis terminal (CLI) yang dirancang untuk mendeteksi kerentanan (*vulnerabilities*) pada rantai pasok aplikasi.
+**SCVM-CLI** is a terminal-based (CLI) *Universal Dependency Scanner* designed to detect vulnerabilities in application supply chains.
 
-Tool ini mampu memindai dependensi proyek baik dari **Repository GitHub** maupun **Folder Lokal**, lalu mencocokkannya secara *real-time* dengan database **OSV.dev** (Google's Open Source Vulnerabilities).
+It scans project dependencies from both **GitHub Repositories** and **Local Directories**, matching them in *real-time* against the **OSV.dev** (Google's Open Source Vulnerabilities) database.
 
-## 🚀 Fitur Unggulan
+![SCVM Demo Screenshot](https://via.placeholder.com/800x400?text=Screenshot+SCVM+CLI+Running)
+*(Replace this link with your actual screenshot)*
 
-* **Universal Scanning:** Mendukung scan langsung ke URL GitHub (`-url`) atau direktori lokal di komputer (`-path`).
-* **Polyglot Support:** Mendeteksi otomatis file manifest dari berbagai ekosistem:
+## 🚀 Key Features
+
+* **Universal Scanning:** Supports scanning directly via GitHub URLs (`-url`) or local directories (`-path`).
+* **Polyglot Support:** Automatically detects manifest files from various ecosystems:
     * 🐘 PHP (`composer.lock`)
     * 🟢 Node.js (`package.json`, `package-lock.json`, `yarn.lock`)
     * 🐹 Go (`go.mod`)
     * 🐍 Python (`requirements.txt`)
     * 🦀 Rust (`Cargo.lock`)
     * ☕ Java (`pom.xml`)
-* **Deep Hydration Logic:** Mengambil detail lengkap kerentanan (Summary & Severity) secara akurat, memastikan tidak ada data "UNKNOWN".
-* **Remediation Advice:** Memberikan saran perbaikan versi (**Fixed In**) agar pengguna tahu versi aman untuk upgrade.
-* **Smart Filtering:** Filter hasil scan berdasarkan tingkat bahaya (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`).
-* **Flexible Reporting:** Ekspor hasil audit ke format **JSON** (untuk mesin) atau **TXT** (laporan rapi untuk manusia).
-* **Interactive Mode:** Menu ramah pengguna jika dijalankan tanpa argumen.
+    * 💎 Ruby (`Gemfile.lock`)
+* **Deep Hydration Logic:** Fetches full vulnerability details (Summary & Severity) accurately, ensuring no "UNKNOWN" data.
+* **Remediation Advice:** Provides version fix suggestions (**Fixed In**) so users know the safe version for upgrades.
+* **Smart Filtering:** Filter scan results based on severity levels (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`).
+* **Ignore System:** Supports `.scvmignore` file to whitelist specific vulnerabilities (False Positives).
+* **Flexible Reporting:** Export audit results to **JSON** (machine-readable) or **TXT** (human-readable report).
+* **Interactive Mode:** User-friendly menu if executed without arguments.
 
-## 📦 Instalasi
+## 📦 Installation
 
-### Opsi 1: Download Binary (Recommended)
-Unduh file `.exe` (Windows) atau binary (Linux/Mac) terbaru dari halaman [Releases](https://github.com/username/scvm-cli/releases).
+### Option 1: Download Binary (Recommended)
+Download the latest `.exe` (Windows) or binary (Linux/Mac) from the [Releases](https://github.com/bkoli5787/scvm-cli/releases) page.
 
-### Opsi 2: Build dari Source
-Pastikan **Go 1.20+** sudah terinstall.
+### Option 2: Build from Source
+Ensure **Go 1.20+** is installed.
 
 1.  Clone repository:
     ```bash
-    git clone [https://github.com/username/scvm-cli.git](https://github.com/username/scvm-cli.git)
+    git clone [https://github.com/bkoli5787/scvm-cli.git](https://github.com/bkoli5787/scvm-cli.git)
     cd scvm-cli
     ```
-2.  Build aplikasi:
+2.  Build the application:
     ```bash
-    # Untuk Windows
+    # For Windows
     go build -ldflags="-s -w" -o scvm.exe cmd/scvm/main.go
 
-    # Untuk Linux/Mac
+    # For Linux/Mac
     go build -ldflags="-s -w" -o scvm cmd/scvm/main.go
     ```
 
-## 💻 Cara Penggunaan
+## 💻 Usage
 
-### 1. Mode Interaktif (Paling Mudah)
-Cukup jalankan aplikasi tanpa argumen, dan ikuti petunjuk di layar.
+### 1. Interactive Mode (Easiest)
+Run the application without arguments and follow the on-screen instructions.
 ```bash
 ./scvm
